@@ -1,0 +1,16 @@
+<h1>Otlar</h1>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Search...">
+    <button>Search</button>
+</form>
+
+<a href="{% url 'ot-list' %}">Otlar</a>
+<ul>
+    {% for ot in otlar %}
+        <li>
+            {{ ot.name }} - {{ ot.age }} - {{ ot.color }}
+            <a href="/otlar/delete/{{ ot.id }}/">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
